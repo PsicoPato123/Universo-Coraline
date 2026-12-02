@@ -1,0 +1,97 @@
+
+@startuml
+title Universo Coraline - Diagrama de clases
+left to right direction
+skinparam classAttributeIconSize 2
+
+package "Universo Coraline" {
+
+    class Mundo {
+        - nombre: String
+        - id: int
+        - descripcion: String
+        + explorar()
+    }
+
+    class Lugar {
+        - nombre: String
+        - descripcion: String
+        - imagen: String
+        + mostrarDetalles()
+    }
+
+    class Objeto {
+        - nombre: String
+        - descripcion: String
+        - poder: String
+        - tipo: String
+        - efecto: String
+        + mostrarDetalle()
+    }
+
+    abstract class Personaje {
+        - nombre: String
+        - personalidad: String
+        - habilidad: String
+        + mostrarInformacion()
+    }
+
+    class Humano {
+        - debilidad: String
+        - tipoApoyo: String
+        - relacion: String
+    }
+
+    class Animal {
+        - especie: String
+        - compania: String
+        - tipo: String
+    }
+
+    class Otro {
+        - apariencia: String
+        - nivelPeligro: String
+        - comportamiento: String
+    }
+
+    class Historia {
+        - titulo: String
+        - id: int
+        - contenido: String
+        + mostrarHistoria()
+    }
+
+    class Capitulo {
+        - titulo: String
+        - numero: int
+        + mostrarContenido()
+    }
+
+    class Aventura {
+        - id: int
+        - nombre: String
+        - dificultad: String
+        - objetivo: String
+        - recompensa: String
+        + mostrarAventura()
+    }
+
+    Humano --|> Personaje
+    Animal --|> Personaje
+    Otro --|> Personaje
+
+    Mundo "1" o-- "0..*" Lugar
+    Mundo "1" -- "0..*" Personaje
+    Mundo "1" o-- "0..*" Objeto
+    Mundo "1" o-- "0..*" Historia
+
+    Lugar "0..*" -- "0..*" Objeto
+    Personaje "0..*" -- "0..*" Lugar
+    Personaje "0..*" -- "0..*" Objeto
+    Personaje "0..*" -- "0..*" Historia
+
+    Historia "1" *-- "0..*" Capitulo
+    Historia "1" -- "0..*" Aventura
+}
+
+@enduml

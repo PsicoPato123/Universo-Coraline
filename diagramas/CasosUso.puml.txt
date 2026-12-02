@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+
+actor Usuario
+
+rectangle "Universo Coraline" {
+
+    usecase "Consultar personajes" as UC1
+    usecase "Explorar mundos y lugares" as UC2
+    usecase "Consultar objetos" as UC3
+    usecase "Consultar historias" as UC4
+    usecase "Consultar información\ndel universo" as UC5
+
+    Usuario --> UC1
+    Usuario --> UC2
+    Usuario --> UC3
+    Usuario --> UC4
+    Usuario --> UC5
+}
+
+@enduml

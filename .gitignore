@@ -1,0 +1,13 @@
+
+#Archivos generados por Maven
+target/
+
+#Archivos de NetBeans
+nbproject/private/
+build/
+dist/
+nbdist/
+
+#Archivos Temporales
+*.class
+*.log

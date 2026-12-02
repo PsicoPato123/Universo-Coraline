@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objetos | Universo Coraline</title>
+
+    <style>
+        @font-face {
+            font-family: 'CoralineCat';
+            src: url('Fonts/Coraline%27s%20Cat.ttf') format('truetype');
+        }
+
+        body {
+            margin: 0;
+            padding: 40px;
+            background: #100d20;
+            color: #f5e9dc;
+            font-family: 'CoralineCat', serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #f3d36a;
+            font-size: 42px;
+        }
+
+        .objeto {
+            background: #261d38;
+            border: 1px solid #59436e;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px auto;
+            max-width: 500px;
+        }
+
+        a {
+            color: #b99be8;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #f3d36a;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Objetos misteriosos</h1>
+    <p>Algunos objetos esconden poderes y secretos...</p>
+
+    <div id="lista-objetos">
+    <p>Buscando objetos misteriosos...</p>
+    </div>
+
+    <p><a href="index.html">← Volver al inicio</a></p>
+
+    
+<script>
+    fetch('resources/objetos')
+        .then(respuesta => respuesta.json())
+        .then(objetos => {
+            const contenedor = document.getElementById('lista-objetos');
+            contenedor.innerHTML = '';
+
+            objetos.forEach(objeto => {
+                contenedor.innerHTML += `
+                    <div class="objeto">
+                        <h2>🗝️ ${objeto.nombre}</h2>
+                        <p><strong>Tipo:</strong> ${objeto.tipo}</p>
+                        <p><strong>Poder:</strong> ${objeto.poder}</p>
+                        <p><strong>Efecto:</strong> ${objeto.efecto}</p>
+                    </div>
+                `;
+            });
+        })
+        .catch(error => {
+            document.getElementById('lista-objetos').innerHTML =
+                '<p>No se pudieron cargar los objetos.</p>';
+            console.error(error);
+        });
+</script>
+</body>
+</html>
+
+    

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personajes | Universo Coraline</title>
+
+    <style>
+        @font-face {
+            font-family: 'CoralineCat';
+            src: url('Fonts/Coraline%27s%20Cat.ttf') format('truetype');
+        }
+
+        body {
+            margin: 0;
+            padding: 40px;
+            background: #100d20;
+            color: #f5e9dc;
+            font-family: 'CoralineCat', serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #f3d36a;
+            font-size: 42px;
+        }
+
+        .personaje {
+            background: #261d38;
+            border: 1px solid #59436e;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px auto;
+            max-width: 500px;
+        }
+
+        a {
+            color: #b99be8;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #f3d36a;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Los Personajes</h1>
+    <p>Conoce a los habitantes de este universo misterioso...</p>
+
+    <div id="lista-personajes">
+    <p>Buscando habitantes de este universo...</p>
+    </div>
+
+    <p><a href="index.html">← Volver al inicio</a></p>
+    
+    
+<script>
+    fetch('resources/personajes')
+        .then(respuesta => respuesta.json())
+        .then(personajes => {
+            const contenedor = document.getElementById('lista-personajes');
+
+            contenedor.innerHTML = '';
+
+            personajes.forEach(personaje => {
+                contenedor.innerHTML += `
+                    <div class="personaje">
+                        <h2>⭐ ${personaje.nombre}</h2>
+                        <p><strong>Tipo:</strong> ${personaje.tipo}</p>
+                        <p><strong>Personalidad:</strong> ${personaje.personalidad}</p>
+                        <p><strong>Habilidad:</strong> ${personaje.habilidad}</p>
+                    </div>
+                `;
+            });
+        })
+        .catch(error => {
+            document.getElementById('lista-personajes').innerHTML =
+                '<p>No se pudieron cargar los personajes.</p>';
+            console.error(error);
+        });
+</script>
+</body>

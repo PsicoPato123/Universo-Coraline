@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Otro Mundo | Universo Coraline</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 30px 15px;
+            font-family: Georgia, serif;
+            color: #f0eaff;
+            background:
+                radial-gradient(circle at top, #39305c, #100e20 65%);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: #c7adff;
+            letter-spacing: 4px;
+            font-size: 34px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #aaa0c9;
+            font-style: italic;
+        }
+
+        .panel {
+            max-width: 850px;
+            margin: auto;
+            padding: 25px;
+            border: 1px solid #625582;
+            border-radius: 18px;
+            background: rgba(20, 17, 39, .96);
+            box-shadow: 0 0 35px #080615;
+        }
+
+        .estadisticas {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .dato {
+            background: #302847;
+            padding: 12px 18px;
+            border-radius: 10px;
+            color: #d9caff;
+        }
+
+        .tarjeta {
+            overflow: hidden;
+            border-radius: 15px;
+            background: #28213e;
+            border: 1px solid #716092;
+        }
+
+        .ilustracion {
+            min-height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 100px;
+            background:
+                radial-gradient(circle, #61518a, #211b38 70%);
+        }
+
+        .contenido {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .contenido h2 {
+            color: #d3bdff;
+            font-size: 26px;
+        }
+
+        .contenido p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #e2dced;
+        }
+
+        .opciones {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        button {
+            border: 1px solid #a28bcf;
+            border-radius: 9px;
+            padding: 13px 20px;
+            background: #574477;
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        button:hover {
+            background: #8067ae;
+            transform: translateY(-3px);
+        }
+
+        .inventario {
+            margin-top: 22px;
+            padding: 17px;
+            border-radius: 10px;
+            background: #211c35;
+            color: #d2c1f4;
+            text-align: center;
+        }
+
+        .reiniciar {
+            margin-top: 20px;
+            background: #382b50;
+        }
+
+        footer {
+            text-align: center;
+            color: #81769f;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+            .ilustracion {
+                min-height: 170px;
+                font-size: 75px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>EL OTRO MUNDO</h1>
+    <p>Una aventura de Universo Coraline</p>
+</header>
+
+<main class="panel">
+
+    <section class="estadisticas">
+        <div class="dato">♡ Valentía: <span id="valentia">3</span></div>
+        <div class="dato">✦ Objetos: <span id="cantidad">0</span></div>
+    </section>
+    
+    <section class="estadisticas">
+    <div class="dato">
+        ✧ Dificultad: <span id="dificultad">Cargando...</span>
+    </div>
+
+    <div class="dato">
+        🎯 Objetivo: <span id="objetivo">Cargando...</span>
+    </div>
+    
+    <div class="dato">
+        🏆 Recompensa: <span id="recompensa">Cargando...</span>
+    </div>
+    </section>
+
+    <section class="tarjeta">
+        <div class="ilustracion" id="imagen">🚪</div>
+
+        <div class="contenido">
+            <h2 id="titulo">La pequeña puerta</h2>
+
+            <p id="texto">
+                En una esquina de tu habitación encuentras
+                una pequeña puerta. Algo parece moverse
+                detrás de ella. ¿Qué harás?
+            </p>
+
+            <div class="opciones" id="opciones">
+                <button onclick="elegir('abrir')">
+                    Abrir la puerta
+                </button>
+
+                <button onclick="elegir('investigar')">
+                    Investigar primero
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="inventario">
+        <strong>🎒 Tu inventario</strong>
+        <p id="objetos">Todavía no tienes objetos.</p>
+    </section>
+
+    <div style="text-align:center">
+        <button class="reiniciar" onclick="reiniciar()">
+            ↻ Reiniciar aventura
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    Universo Coraline · Elige con cuidado, cada decisión importa...
+</footer>
+
+<script>
+    let valentia = 3;
+    let inventario = [];
+    
+    async function cargarAventura() {
+        try {
+            const respuesta = await fetch("resources/aventuras");
+            const aventuras = await respuesta.json();
+
+            if (aventuras.length > 0) {
+                const aventura = aventuras[0];
+
+                document.getElementById("titulo").textContent = aventura.nombre;
+                document.getElementById("dificultad").textContent = aventura.dificultad;
+                document.getElementById("objetivo").textContent = aventura.objetivo;
+                document.getElementById("recompensa").textContent = aventura.recompensa;
+
+                console.log("Aventura cargada:", aventura);
+                console.log("Dificultad:", aventura.dificultad);
+                console.log("Objetivo:", aventura.objetivo);
+                console.log("Recompensa:", aventura.recompensa);
+            }
+
+        } catch (error) {
+            console.error("Error al cargar la aventura:", error);
+        }
+    }
+
+    window.addEventListener("DOMContentLoaded", cargarAventura);
+
+
+    const escenas = {
+
+        abrir: {
+            imagen: "🕳️",
+            titulo: "El túnel secreto",
+            texto: "Abres la puerta y descubres un túnel oscuro. Una pequeña luz parpadea al fondo. Escuchas un maullido.",
+            opciones: [
+                ["Seguir la luz", "gato"],
+                ["Entrar con cuidado", "llave"]
+            ]
+        },
+
+        investigar: {
+            imagen: "🔍",
+            titulo: "Un extraño descubrimiento",
+            texto: "Al examinar la puerta encuentras una llave dorada escondida debajo de una tabla.",
+            opciones: [
+                ["Recoger la llave", "llave"],
+                ["Abrir la puerta", "gato"]
+            ]
+        },
+
+        gato: {
+            imagen: "🐈‍⬛ ",
+            titulo: "El gato misterioso",
+            texto: "Un gato negro aparece frente a ti. Te mira fijamente y parece querer advertirte de algo.",
+            opciones: [
+                ["Confiar en el gato", "advertencia"],
+                ["Ignorarlo y continuar", "jardin"]
+            ]
+        },
+
+        llave: {
+            imagen: "🗝️",
+            titulo: "La llave dorada",
+            texto: "Encuentras una llave dorada. Tiene una pequeña marca con forma de botón.",
+            objeto: "Llave dorada",
+            opciones: [
+                ["Guardar la llave", "jardin"]
+            ]
+        },
+
+        advertencia: {
+            imagen: "🐈",
+            titulo: "Una advertencia",
+            texto: "El gato te susurra: «No confíes en todo lo que veas aquí». Tu valentía aumenta.",
+            valentia: 1,
+            opciones: [
+                ["Agradecer y continuar", "jardin"]
+            ]
+        },
+
+        jardin: {
+            imagen: "🌸",
+            titulo: "El jardín imposible",
+            texto: "Llegas a un jardín lleno de flores brillantes. En el centro hay una puerta con una cerradura extraña.",
+            opciones: [
+                ["Usar la llave", "finalBueno"],
+                ["Intentar abrirla a la fuerza", "finalMalo"]
+            ]
+        },
+
+        finalBueno: {
+            imagen: "✨",
+            titulo: "Un regreso seguro",
+            texto: "La llave funciona. La puerta se abre y encuentras el camino de regreso a casa. Has escapado del Otro Mundo.",
+            final: true
+        },
+
+        finalMalo: {
+            imagen: "🕷️",
+            titulo: "Atrapada en el Otro Mundo",
+            texto: "La puerta no se mueve. Una sombra aparece detrás de ti. El Otro Mundo ha decidido que te quedes.",
+            final: true
+        }
+    };
+    async function registrarDecisionJava(decision) {
+        try {
+            const respuesta = await fetch("resources/aventuras/decisiones", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "text/plain"
+                },
+                body: decision
+            });
+
+            const resultado = await respuesta.text();
+            console.log(resultado);
+
+        } catch (error) {
+            console.error("Error al registrar la decisión:", error);
+        }
+    }
+    function elegir(decision) {
+        if (decision === "finalBueno" && !inventario.includes("Llave dorada")) {
+            alert("¡No tienes la llave dorada! Debes encontrarla antes de escapar.");
+            mostrar("llave");
+            return;
+        }
+        if (decision === "abrir" && valentia <= 0) {
+            mostrar("finalMalo");
+            return;
+        }
+
+        if (decision === "llave") {
+            if (!inventario.includes("Llave dorada")) {
+                inventario.push("Llave dorada");
+            }
+        }
+
+        if (decision === "gato") {
+            valentia--;
+        }
+        registrarDecisionJava(decision);
+        mostrar(decision);
+    }
+
+    function mostrar(nombre) {
+        const escena = escenas[nombre];
+
+        if (!escena) return;
+
+        if (escena.objeto && !inventario.includes(escena.objeto)) {
+            inventario.push(escena.objeto);
+        }
+
+        if (escena.valentia) {
+            valentia += escena.valentia;
+        }
+
+        document.getElementById("imagen").textContent = escena.imagen;
+        document.getElementById("titulo").textContent = escena.titulo;
+        document.getElementById("texto").textContent = escena.texto;
+
+        document.getElementById("valentia").textContent = valentia;
+        document.getElementById("cantidad").textContent = inventario.length;
+
+        document.getElementById("objetos").textContent =
+            inventario.length ? inventario.join(" · ") : "Todavía no tienes objetos.";
+
+        const opciones = document.getElementById("opciones");
+        opciones.innerHTML = "";
+
+        if (escena.final) {
+            opciones.innerHTML = "<p>FIN DE LA AVENTURA</p>";
+            return;
+        }
+
+        escena.opciones.forEach(opcion => {
+            const boton = document.createElement("button");
+            boton.textContent = opcion[0];
+            boton.onclick = () => elegir(opcion[1]);
+            opciones.appendChild(boton);
+        });
+    }
+
+    function reiniciar() {
+        valentia = 3;
+        inventario = [];
+
+        document.getElementById("valentia").textContent = valentia;
+        document.getElementById("cantidad").textContent = 0;
+        document.getElementById("objetos").textContent = "Todavía no tienes objetos.";
+
+        document.getElementById("imagen").textContent = "🚪";
+        document.getElementById("titulo").textContent = "La pequeña puerta";
+        document.getElementById("texto").textContent =
+            "En una esquina de tu habitación encuentras una pequeña puerta. Algo parece moverse detrás de ella. ¿Qué harás?";
+
+        document.getElementById("opciones").innerHTML = `
+            <button onclick="elegir('abrir')">Abrir la puerta</button>
+            <button onclick="elegir('investigar')">Investigar primero</button>
+        `;
+    }
+</script>
+
+</body>
+</html>
