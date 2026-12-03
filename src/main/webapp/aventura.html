@@ -48,11 +48,27 @@
         }
 
         .estadisticas {
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
+            display: grid;
             gap: 12px;
             margin-bottom: 22px;
+        }
+
+        #pestana-aventura > .estadisticas:first-of-type {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        #pestana-aventura > .estadisticas:nth-of-type(2) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .dato {
+            background: #302847;
+            padding: 15px;
+            border-radius: 10px;
+            color: #d9caff;
+            text-align: center;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
         }
 
         .dato {
@@ -154,7 +170,102 @@
                 min-height: 170px;
                 font-size: 75px;
             }
+        }        
+       .progreso {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px auto;
+            max-width: 850px;
         }
+
+        .progreso-texto {
+            display: flex;
+            justify-content: space-between;
+            color: #f5e9dc;
+            margin-bottom: 10px;
+        }
+
+        .barra-progreso {
+            width: 100%;
+            height: 12px;
+            background: #352344;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #barraProgreso {
+            width: 0%;
+            height: 100%;
+            background: #f3d36a;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        } 
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tabs button {
+            background: #302847;
+            border: 1px solid #625582;
+            color: #d9caff;
+            padding: 12px 16px;
+        }
+
+        .tabs button.activa {
+            background: #8067ae;
+            border-color: #c7adff;
+            color: white;
+        }
+        
+        .pestana-contenido {
+            display: none;
+        }
+        .pestana-contenido.activa {
+            display: block;
+        }
+        
+        @media (max-width: 600px) {
+        #pestana-aventura > .estadisticas:nth-of-type(2) {
+            grid-template-columns: 1fr;
+        }
+
+        #pestana-aventura > .estadisticas:first-of-type {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .dato {
+            padding: 12px 8px;
+            font-size: 14px;
+        }
+    }
+    
+    .capitulo {
+        text-align: center;
+        padding: 14px 18px;
+        margin: 0 0 20px;
+        border: 1px solid #625582;
+        border-radius: 12px;
+        background: #211c35;
+    }
+
+    .capitulo span {
+        display: block;
+        color: #aaa0c9;
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .capitulo h2 {
+        margin: 8px 0 0;
+        color: #d3bdff;
+        font-size: 20px;
+    }
     </style>
 </head>
 
@@ -166,10 +277,36 @@
 </header>
 
 <main class="panel">
+    
+    <nav class="tabs">
+        <button class="activa" onclick="mostrarPestana('aventura')">
+            🏠 Aventura
+        </button>
+
+        <button onclick="mostrarPestana('diario')">
+            📖 Diario
+        </button>
+
+        <button onclick="mostrarPestana('recorrido')">
+            🧭 Recorrido
+        </button>
+
+        <button onclick="mostrarPestana('archivo')">
+            🔎 Archivo
+        </button>
+    </nav>  
+    
+    <section id="pestana-aventura" class="pestana-contenido activa">
+        
+        <div class="capitulo">
+            <span>CAPÍTULO ACTUAL</span>
+            <h2 id="capituloTexto">I · La pequeña puerta</h2>
+        </div>
 
     <section class="estadisticas">
         <div class="dato">♡ Valentía: <span id="valentia">3</span></div>
         <div class="dato">✦ Objetos: <span id="cantidad">0</span></div>
+        <div class="dato">🔮 Almas: <span id="cantidadAlmas">0</span>/3</div>
     </section>
     
     <section class="estadisticas">
@@ -186,6 +323,17 @@
     </div>
     </section>
 
+    <section class="progreso">
+        <div class="progreso-texto">
+            <strong>Progreso de la aventura</strong>
+            <span id="progresoTexto">0%</span>
+        </div>
+
+        <div class="barra-progreso">
+            <div id="barraProgreso"></div>
+        </div>
+    </section>
+    
     <section class="tarjeta">
         <div class="ilustracion" id="imagen">🚪</div>
 
@@ -220,7 +368,46 @@
             ↻ Reiniciar aventura
         </button>
     </div>
+</section>
+    
+    <section id="pestana-diario" class="pestana-contenido">
+        <h2>📖 Diario de Coraline</h2>
+        <p>Aquí quedarán registrados los acontecimientos de tu aventura.</p>
 
+        <div id="contenidoDiario">
+         Todavía no has escrito ninguna página...
+        </div>
+    </section>
+    
+    <section id="pestana-recorrido" class="pestana-contenido">
+        <h2>🧭 Tu recorrido</h2>
+        <p>Este es el camino que has seguido en el Otro Mundo.</p>
+
+        <div id="contenidoRecorrido">
+            Todavía no has tomado ninguna decisión...
+        </div>
+    </section>
+    
+    <section id="pestana-archivo" class="pestana-contenido">
+        <h2>🔎 Archivo del Otro Mundo</h2>
+        <p>Todo lo que descubras durante tu aventura quedará registrado aquí.</p>
+
+        <h3>🐈‍⬛ Personajes</h3>
+        <div id="archivoPersonajes">
+            Todavía no has descubierto personajes.
+        </div>
+
+        <h3>🎒 Objetos</h3>
+        <div id="archivoObjetos">
+            Todavía no has descubierto objetos.
+        </div>
+
+        <h3>🏚️ Lugares</h3>
+        <div id="archivoLugares">
+            Todavía no has descubierto lugares.
+        </div>
+    </section>
+    
 </main>
 
 <footer>
@@ -230,7 +417,138 @@
 <script>
     let valentia = 3;
     let inventario = [];
+    let almas = [];
+    let progreso = 0;
+    let capituloActual = 1;
+    let diario = [];
+    let recorrido = [];
+    let personajesDescubiertos = [];
+    let lugaresDescubiertos = [];
+    let escenaActual = null;
     
+    function guardarPartida() {
+        const partida = {
+            valentia,
+            inventario,
+            almas,
+            progreso,
+            escenaActual,
+            diario,
+            recorrido,
+            personajesDescubiertos,
+            lugaresDescubiertos,
+            capituloActual,
+            
+        };
+
+        localStorage.setItem("partidaCoraline", JSON.stringify(partida));
+    }
+    
+    function cargarPartida() {
+        const partidaGuardada = localStorage.getItem("partidaCoraline");
+
+        if (!partidaGuardada) return;
+
+        const partida = JSON.parse(partidaGuardada);
+
+        valentia = partida.valentia;
+        inventario = partida.inventario;
+        almas = partida.almas || [];
+        progreso = partida.progreso;
+        diario = partida.diario;
+        recorrido = partida.recorrido;
+        personajesDescubiertos = partida.personajesDescubiertos;
+        lugaresDescubiertos = partida.lugaresDescubiertos;
+        escenaActual = partida.escenaActual;
+        capituloActual = partida.capituloActual || 1;
+        
+        if (escenaActual && escenas[escenaActual]) {
+            const escena = escenas[escenaActual];
+
+            document.getElementById("imagen").textContent = escena.imagen;
+            document.getElementById("titulo").textContent = escena.titulo;
+            document.getElementById("texto").textContent = escena.texto;
+
+            const opciones = document.getElementById("opciones");
+            opciones.innerHTML = "";
+
+            if (escena.final) {
+                opciones.innerHTML = "<p>FIN DE LA AVENTURA</p>";
+            } else {
+                escena.opciones.forEach(opcion => {
+                    const boton = document.createElement("button");
+                    boton.textContent = opcion[0];
+                    boton.onclick = () => elegir(opcion[1]);
+                    opciones.appendChild(boton);
+                });
+            }
+        }
+
+        const contenidoDiario = document.getElementById("contenidoDiario");
+        contenidoDiario.innerHTML = "";
+
+        diario.forEach(entrada => {
+            const pagina = document.createElement("div");
+            const titulo = document.createElement("h3");
+            const texto = document.createElement("p");
+
+            titulo.textContent = entrada.titulo;
+            texto.textContent = entrada.texto;
+
+            pagina.appendChild(titulo);
+            pagina.appendChild(texto);
+            contenidoDiario.appendChild(pagina);
+        });
+
+        const contenidoRecorrido = document.getElementById("contenidoRecorrido");
+        contenidoRecorrido.innerHTML = "";
+
+        recorrido.forEach((lugar, indice) => {
+            const paso = document.createElement("p");
+            paso.textContent = (indice + 1) + ". " + lugar;
+            contenidoRecorrido.appendChild(paso);
+        });
+
+        const archivoPersonajes = document.getElementById("archivoPersonajes");
+            archivoPersonajes.innerHTML = "";
+
+            if (personajesDescubiertos.length === 0) {
+                archivoPersonajes.textContent = "Todavía no has descubierto personajes.";
+            } else {
+                personajesDescubiertos.forEach(personaje => {
+                    const elemento = document.createElement("p");
+
+                    if (personaje === "La Otra Madre") {
+                        elemento.textContent = "🕷️ La Otra Madre: una figura misteriosa que desea controlar el Otro Mundo.";
+                    } else if (personaje === "Gato misterioso") {
+                        elemento.textContent = "🐈‍⬛ Gato misterioso: un aliado enigmático que conoce los secretos del Otro Mundo.";
+                    } else {
+                        elemento.textContent = personaje;
+                    }
+
+                    archivoPersonajes.appendChild(elemento);
+                });
+            }
+
+        document.getElementById("archivoObjetos").textContent =
+            inventario.length
+                ? inventario.join(" · ")
+                : "Todavía no has descubierto objetos.";
+
+        document.getElementById("archivoLugares").textContent =
+            lugaresDescubiertos.length
+                ? lugaresDescubiertos.join(" · ")
+                : "Todavía no has descubierto lugares.";
+        
+        document.getElementById("valentia").textContent = valentia;
+        document.getElementById("cantidad").textContent = inventario.length;
+        document.getElementById("cantidadAlmas").textContent = almas.length;
+        document.getElementById("objetos").textContent =
+            inventario.length ? inventario.join(" · ") : "Todavía no tienes objetos.";
+
+        actualizarProgreso();
+    }
+
     async function cargarAventura() {
         try {
             const respuesta = await fetch("resources/aventuras");
@@ -255,8 +573,10 @@
         }
     }
 
-    window.addEventListener("DOMContentLoaded", cargarAventura);
-
+        window.addEventListener("DOMContentLoaded", async () => {
+            await cargarAventura();
+            cargarPartida();
+        });
 
     const escenas = {
 
@@ -286,20 +606,61 @@
             texto: "Un gato negro aparece frente a ti. Te mira fijamente y parece querer advertirte de algo.",
             opciones: [
                 ["Confiar en el gato", "advertencia"],
-                ["Ignorarlo y continuar", "jardin"]
+                ["Ignorarlo y continuar", "jardin"], 
+                ["Seguir el rastro de la Otra Madre", "otraMadre"], 
+            ]
+        },
+        
+        otraMadre: {
+            titulo: "La Otra Madre",
+            imagen: "🕷️",
+            texto: "Una figura elegante aparece al final del pasillo. Su sonrisa parece amable, pero sus ojos negros como botones observan cada uno de tus movimientos. —He preparado algo delicioso para ti, querida.",
+            opciones: [
+                ["Aceptar su invitación", "aceptarComida"],
+                ["Rechazarla y alejarse", "rechazarComida"]
+            ]
+        },
+        
+        aceptarComida: {
+            titulo: "Una cena inquietante",
+            imagen: "🍽️",
+            texto: "La Otra Madre sirve un plato delicioso. Todo parece perfecto, pero algo no está bien. Sobre la mesa hay una pequeña caja con dos botones negros.",
+            opciones: [
+                ["Examinar la caja", "boton"],
+                ["Escapar de la casa", "jardin"]
             ]
         },
 
+        rechazarComida: {
+            titulo: "Una decisión valiente",
+            imagen: "🚪",
+            texto: "La sonrisa de la Otra Madre desaparece. Sus dedos se alargan mientras la habitación se oscurece. Has despertado sus sospechas.",
+            valentia: 1,
+            opciones: [
+                ["Buscar una salida al jardín", "jardin"],
+                ["Pedir ayuda al gato", "advertencia"]
+            ]
+        },
+        
         llave: {
             imagen: "🗝️",
             titulo: "La llave dorada",
             texto: "Encuentras una llave dorada. Tiene una pequeña marca con forma de botón.",
             objeto: "Llave dorada",
-            opciones: [
-                ["Guardar la llave", "jardin"]
+            opciones:[
+                ["Guardar la llave","jardin"],
+                ["Examinar la marca","boton"]
             ]
         },
-
+        boton: {
+            imagen: "⚫",
+            titulo: "Una marca extraña",
+            texto: "Al examinar la llave descubres que la marca tiene forma de botón negro. Parece que alguien lo arrancó de una muñeca de trapo.",
+            objeto: "Botón negro",
+            opciones: [
+                ["Guardar el botón","jardin"]
+            ]
+},  
         advertencia: {
             imagen: "🐈",
             titulo: "Una advertencia",
@@ -314,10 +675,109 @@
             imagen: "🌸",
             titulo: "El jardín imposible",
             texto: "Llegas a un jardín lleno de flores brillantes. En el centro hay una puerta con una cerradura extraña.",
-            opciones: [
-                ["Usar la llave", "finalBueno"],
-                ["Intentar abrirla a la fuerza", "finalMalo"]
+            opciones:[
+                ["Usar la llave","finalBueno"],
+                ["Examinar la puerta","secreto"],
+                ["Intentar abrirla a la fuerza","finalMalo"],
+                ["Explorar el pasillo de los espejos", "espejo"]
             ]
+        },
+        
+        espejo: {
+            imagen: "🪞",
+            titulo: "El pasillo de los espejos",
+            texto: "El pasillo está cubierto de espejos antiguos. Al acercarte a uno, ves el reflejo de una niña que no parece estar detrás de ti, sino atrapada dentro del cristal. Una voz susurra: «Ayúdame...»",
+            opciones: [
+                ["Tocar el espejo", "almaUno"],
+                ["Buscar otra salida", "jardin"]
+            ]
+        },
+        
+        almaUno: {
+            imagen: "👧",
+            titulo: "La primera alma perdida",
+            texto: "El espejo se ilumina y aparece una pequeña niña. Te cuenta que la Otra Madre le robó su alma y la mantiene atrapada. Te entrega una pequeña esfera brillante antes de desaparecer.",
+            alma: "Primera alma",
+            opciones: [
+                ["Guardar la esfera y continuar", "jardin"],
+                ["Explorar el teatro abandonado", "teatro"]
+            ]
+        },
+        
+        teatro: {
+            imagen: "🎭",
+            titulo: "El teatro abandonado",
+            texto: "Llegas a un teatro cubierto de polvo. Las cortinas se mueven aunque no hay viento. Sobre el escenario aparece una sombra pequeña que intenta llamar tu atención.",
+            opciones: [
+                ["Subir al escenario", "almaDos"],
+                ["Regresar al jardín", "jardin"]
+            ]
+        },
+        
+        almaDos: {
+            imagen: "👦",
+            titulo: "La segunda alma perdida",
+            texto: "Sobre el escenario aparece un niño que sostiene una pequeña esfera luminosa. Te cuenta que la Otra Madre lo engañó con promesas de una vida perfecta. Al recuperar su alma, el teatro vuelve a iluminarse.",
+            alma: "Segunda alma",
+            opciones: [
+                ["Guardar la esfera", "jardin"],
+                ["Explorar el circo abandonado", "circo"]
+            ]
+        },
+
+        circo: {
+            imagen: "🎪",
+            titulo: "El circo abandonado",
+            texto: "Llegas a un circo silencioso. Las luces se encienden una por una y una pequeña figura aparece en medio de la pista. Parece estar esperando a alguien.",
+            opciones: [
+                ["Acercarte a la pista", "almaTres"],
+                ["Regresar al jardín", "jardin"]
+            ]
+        },
+        
+        almaTres: {
+            imagen: "👧",
+            titulo: "La tercera alma perdida",
+            texto: "En el centro de la pista encuentras a una niña rodeada de pequeñas luces. Te cuenta que la Otra Madre la encerró allí para que nunca pudiera escapar. Al entregarte su esfera luminosa, las luces del circo se apagan y aparece un camino hacia la casa.",
+            alma: "Tercera alma",
+            opciones: [
+                ["Guardar la última esfera", "confrontacion"]
+            ]
+        },
+
+        confrontacion: {
+            imagen: "🕷️",
+            titulo: "El último desafío",
+            texto: "Las tres esferas comienzan a brillar. Frente a ti aparece la Otra Madre, que ya no intenta ocultar su verdadera apariencia. Sus dedos se transforman en largas patas de araña. —¡Devuélveme lo que me pertenece! —grita. Es hora de escapar del Otro Mundo.",
+            opciones: [
+                ["Usar las tres almas para enfrentarla", "finalAlmas"],
+                ["Buscar la puerta de salida", "finalBueno"],
+                ["Enfrentarla sin protección", "finalMalo"]
+            ]
+        },
+        
+        finalAlmas: {
+            imagen: "🦋",
+            titulo: "El verdadero final: Las almas libres",
+            texto: "Las tres esferas se elevan y rodean a la Otra Madre. Su cuerpo comienza a deshacerse mientras las almas recuperan su libertad. El gato aparece junto a la puerta y te guía de regreso a casa. Antes de cruzar, miras una última vez el Otro Mundo: por fin, sus prisioneros son libres. Has demostrado que la valentía no consiste en no tener miedo, sino en enfrentarlo.",
+            final: true
+        },
+
+        secreto: {
+            imagen: "🚪",
+            titulo: "La puerta de los botones",
+            texto: "Al examinar la puerta descubres un pequeño espacio circular. ¡Tiene exactamente la forma de un botón! Quizás el botón negro pueda revelar algo.",
+            opciones: [
+                ["Colocar el botón negro","finalSecreto"],
+                ["Volver al jardín","jardin"]
+            ]
+        },
+        
+        finalSecreto: {
+            imagen: "🦋",
+            titulo: "El secreto del Otro Mundo",
+            texto: "Colocas el botón negro en la puerta. Una luz azul ilumina el jardín y aparece un pasadizo oculto. Has descubierto un secreto que muy pocos conocen. ¡Logras escapar por un camino desconocido!",
+            final: true
         },
 
         finalBueno: {
@@ -333,7 +793,35 @@
             texto: "La puerta no se mueve. Una sombra aparece detrás de ti. El Otro Mundo ha decidido que te quedes.",
             final: true
         }
-    };
+};        
+    const capitulos = {
+        abrir: 1,
+        investigar: 1,
+        
+        gato: 2,
+        llave: 2,
+        boton: 2,
+        advertencia: 2,
+        otraMadre: 2,
+        aceptarComida: 2,
+        rechazarComida: 2,
+
+        jardin: 3,
+        secreto: 3,
+        espejo: 3,
+        almaUno: 3,
+        teatro: 3,
+        almaDos: 3,
+        circo: 3,
+        almaTres: 3,
+
+        finalSecreto: 4,
+        finalBueno: 4,
+        finalMalo: 4,
+        confrontacion: 4,
+        finalAlmas: 4
+        };
+
     async function registrarDecisionJava(decision) {
         try {
             const respuesta = await fetch("resources/aventuras/decisiones", {
@@ -357,43 +845,203 @@
             mostrar("llave");
             return;
         }
+        
+        if (decision === "finalAlmas" && almas.length < 3) {
+            alert("Necesitas rescatar las tres almas para desbloquear este final.");
+            return;
+        }
+        
+        if (decision === "finalSecreto" && !inventario.includes("Botón negro")) {
+            alert("¡Necesitas el botón negro para desbloquear este secreto!");
+            return;
+        }
+        
         if (decision === "abrir" && valentia <= 0) {
             mostrar("finalMalo");
             return;
         }
 
-        if (decision === "llave") {
-            if (!inventario.includes("Llave dorada")) {
-                inventario.push("Llave dorada");
-            }
+        if (decision === "llave" && !inventario.includes("Llave dorada")) {
+           inventario.push("Llave dorada");
+        }
+
+        if (decision === "boton" && !inventario.includes("Botón negro")) {
+           inventario.push("Botón negro");
         }
 
         if (decision === "gato") {
             valentia--;
         }
+        if (escenas[decision]) {
+            recorrido.push(escenas[decision].titulo);
+        }
+
+        const contenidoRecorrido = document.getElementById("contenidoRecorrido");
+        contenidoRecorrido.innerHTML = "";
+
+        recorrido.forEach((lugar, indice) => {
+            const paso = document.createElement("p");
+            paso.textContent = (indice + 1) + ". " + lugar;
+            contenidoRecorrido.appendChild(paso);
+        });
         registrarDecisionJava(decision);
         mostrar(decision);
     }
+    
+    function actualizarCapitulo(nombre) {
+        capituloActual = capitulos[nombre] || 1;
 
+        const nombres = {
+            1: "I · La pequeña puerta",
+            2: "II · El Otro Mundo",
+            3: "III · Las almas perdidas",
+            4: "IV · El último desafío"
+        };
+
+        document.getElementById("capituloTexto").textContent =
+            nombres[capituloActual];
+    }
+    
+    function actualizarProgreso() {
+        document.getElementById("barraProgreso").style.width = progreso + "%";
+        document.getElementById("progresoTexto").textContent = progreso + "%";
+    }
+    
     function mostrar(nombre) {
         const escena = escenas[nombre];
-
+        escenaActual = nombre;
+        
         if (!escena) return;
 
+         actualizarCapitulo(nombre);
+
+        if (nombre === "gato" && !personajesDescubiertos.includes("Gato misterioso")) {
+            personajesDescubiertos.push("Gato misterioso");
+        }
+        
+        if (nombre === "otraMadre") {
+            if (!personajesDescubiertos.includes("La Otra Madre")) {
+                personajesDescubiertos.push("La Otra Madre");
+            }
+        }
+        
+        if (nombre === "almaUno" && !personajesDescubiertos.includes("Primera niña")) {
+            personajesDescubiertos.push("Primera niña");
+        }
+
+        if (nombre === "almaDos" && !personajesDescubiertos.includes("Segundo niño")) {
+            personajesDescubiertos.push("Segundo niño");
+        }
+
+        if (nombre === "almaTres" && !personajesDescubiertos.includes("Tercera niña")) {
+            personajesDescubiertos.push("Tercera niña");
+        }
+
+        const lugares = {
+            abrir: "Túnel secreto",
+            jardin: "Jardín imposible",
+            secreto: "Puerta de los botones"
+        };
+
+        if (lugares[nombre] && !lugaresDescubiertos.includes(lugares[nombre])) {
+            lugaresDescubiertos.push(lugares[nombre]);
+        }
+
+        // Actualizar archivo de lugares
+        const archivoLugares = document.getElementById("archivoLugares");
+        archivoLugares.innerHTML = "";
+
+        if (lugaresDescubiertos.length === 0) {
+            archivoLugares.textContent = "Todavía no has descubierto lugares.";
+        } else {
+            lugaresDescubiertos.forEach(lugar => {
+                const elemento = document.createElement("p");
+                elemento.textContent = "🏚️ " + lugar;
+                archivoLugares.appendChild(elemento);
+            });
+        }
+
+        const archivoPersonajes = document.getElementById("archivoPersonajes");
+        archivoPersonajes.innerHTML = "";
+
+        if (personajesDescubiertos.length === 0) {
+            archivoPersonajes.textContent = "Todavía no has descubierto personajes.";
+        } else {
+            const descripciones = {
+                "Gato misterioso": "Un gato negro enigmático que conoce los secretos del Otro Mundo.",
+                "La Otra Madre": "Una criatura peligrosa que intenta atrapar a Coraline y controlar su destino.",
+                "Primera niña": "Una niña que perdió su alma y permanecía atrapada en el pasillo de los espejos.",
+                "Segundo niño": "Un pequeño prisionero del teatro abandonado que recuperó su libertad.",
+                "Tercera niña": "Una niña atrapada en el circo de los sueños que finalmente recuperó su alma."
+            };
+
+            personajesDescubiertos.forEach(personaje => {
+                const elemento = document.createElement("p");
+                elemento.textContent = "🐈‍⬛ " + personaje + ": " +
+                    (descripciones[personaje] || "Un misterio del Otro Mundo.");
+                archivoPersonajes.appendChild(elemento);
+            });
+        }
+        diario.push({
+            titulo: escena.titulo,
+            texto: escena.texto
+        });
+
+        const contenidoDiario = document.getElementById("contenidoDiario");
+        contenidoDiario.innerHTML = "";
+
+        diario.forEach(entrada => {
+            const pagina = document.createElement("div");
+
+            pagina.innerHTML = `
+                <h3>${entrada.titulo}</h3>
+                <p>${entrada.texto}</p>
+                <hr>
+            `;
+
+            contenidoDiario.appendChild(pagina);
+        });
+            if (escena.final) {
+        progreso = 100;
+    } else {
+        progreso = Math.min(progreso + 20, 90);
+    }
+
+    actualizarProgreso();   
         if (escena.objeto && !inventario.includes(escena.objeto)) {
             inventario.push(escena.objeto);
+        }
+        
+        if (escena.alma && !almas.includes(escena.alma)) {
+            almas.push(escena.alma);
         }
 
         if (escena.valentia) {
             valentia += escena.valentia;
         }
-
+           
+        guardarPartida();
+        
         document.getElementById("imagen").textContent = escena.imagen;
         document.getElementById("titulo").textContent = escena.titulo;
         document.getElementById("texto").textContent = escena.texto;
 
         document.getElementById("valentia").textContent = valentia;
         document.getElementById("cantidad").textContent = inventario.length;
+        document.getElementById("cantidadAlmas").textContent = almas.length;
+        
+        const archivoObjetos = document.getElementById("archivoObjetos");
+        archivoObjetos.innerHTML = "";
+
+        if (inventario.length === 0) {
+            archivoObjetos.textContent = "Todavía no has descubierto objetos.";
+        } else {
+            inventario.forEach(objeto => {
+                const elemento = document.createElement("p");
+                elemento.textContent = "✦ " + objeto;
+                archivoObjetos.appendChild(elemento);
+            });
+        }
 
         document.getElementById("objetos").textContent =
             inventario.length ? inventario.join(" · ") : "Todavía no tienes objetos.";
@@ -417,6 +1065,33 @@
     function reiniciar() {
         valentia = 3;
         inventario = [];
+        almas = [];
+        capituloActual = 1;
+
+        document.getElementById("cantidadAlmas").textContent = 0;
+        document.getElementById("capituloTexto").textContent = "I · La pequeña puerta";
+        progreso = 0;
+        actualizarProgreso();
+        diario = [];
+        recorrido = [];
+        personajesDescubiertos = [];
+        lugaresDescubiertos = [];
+        escenaActual = null;
+
+        document.getElementById("archivoPersonajes").textContent =
+            "Todavía no has descubierto personajes.";
+
+        document.getElementById("archivoObjetos").textContent =
+            "Todavía no has descubierto objetos.";
+
+        document.getElementById("archivoLugares").textContent =
+            "Todavía no has descubierto lugares.";
+        
+        document.getElementById("contenidoDiario").textContent =
+            "Todavía no has escrito ninguna página...";
+
+        document.getElementById("contenidoRecorrido").textContent =
+            "Todavía no has tomado ninguna decisión...";
 
         document.getElementById("valentia").textContent = valentia;
         document.getElementById("cantidad").textContent = 0;
@@ -431,6 +1106,23 @@
             <button onclick="elegir('abrir')">Abrir la puerta</button>
             <button onclick="elegir('investigar')">Investigar primero</button>
         `;
+        guardarPartida();
+    }
+    
+    function mostrarPestana(nombre) {
+        document.querySelectorAll(".pestana-contenido").forEach(seccion => {
+            seccion.classList.remove("activa");
+        });
+
+        document.querySelectorAll(".tabs button").forEach(boton => {
+            boton.classList.remove("activa");
+        });
+
+        document.getElementById("pestana-" + nombre).classList.add("activa");
+
+            document.querySelector(
+         `.tabs button[onclick*="${nombre}"]`
+     ).classList.add("activa");
     }
 </script>
 
