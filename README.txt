@@ -115,5 +115,5 @@ El proyecto está organizado en dos partes principales:
 
 ## 10. Enlaces del proyecto
 
-- **GitHub:** [Agregar enlace del repositorio]
+- **GitHub:** https://github.com/PsicoPato123/Universo-Coraline/tree/main
 
